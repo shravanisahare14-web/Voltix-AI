@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Voltix AI — Home Energy Intelligence</title>
+    <link rel="stylesheet" href="assets/css/voltix.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-ring">
+            <div class="loader-ring-track"></div>
+            <div class="loader-ring-fill"></div>
+        </div>
+        <div class="loader-text">
+            <span class="loader-brand">⚡ VOLTIX</span>
+            <span class="loader-sub">Initializing AI Engine...</span>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main App -->
+    <div class="app" id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+                <span class="brand-text">VOLTIX</span>
+                <div class="brand-ai">AI</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-item active" data-section="overview">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Overview</span>
+                    <span class="nav-glow"></span>
+                </a>
+                <a href="#monitor" class="nav-item" data-section="monitor">
+                    <span class="nav-icon">📡</span>
+                    <span class="nav-label">Live Monitor</span>
+                    <span class="live-pulse"></span>
+                </a>
+                <a href="#appliances" class="nav-item" data-section="appliances">
+                    <span class="nav-icon">🔌</span>
+                    <span class="nav-label">Appliances</span>
+                </a>
+                <a href="#analytics" class="nav-item" data-section="analytics">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Analytics</span>
+                </a>
+                <a href="#ai-insights" class="nav-item" data-section="ai-insights">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-label">AI Insights</span>
+                    <span class="ai-badge">NEW</span>
+                </a>
+                <a href="#billing" class="nav-item" data-section="billing">
+                    <span class="nav-icon">💰</span>
+                    <span class="nav-label">Billing</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="connection-status" id="conn-status">
+                    <span class="conn-dot"></span>
+                    <span class="conn-text">Live Data</span>
+                </div>
+                <div class="last-update" id="last-update">Updated: --</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menu-toggle">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="topbar-title">
+                    <h1 id="page-title">Home Overview</h1>
+                    <p class="topbar-subtitle" id="page-subtitle">Real-time energy intelligence</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search appliances..." id="search-input">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="btn-icon" id="refresh-btn" title="Force Refresh">
+                        <span class="refresh-spin">↻</span>
+                    </button>
+                    <button class="btn-icon" id="theme-toggle" title="Toggle Theme">
+                        <span>🌙</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Sections -->
+            <div class="content">
+                <!-- SECTION: OVERVIEW -->
+                <section id="overview" class="section active">
+                    <!-- Hero Cards -->
+                    <div class="hero-grid">
+                        <div class="hero-card power-card">
+                            <div class="hero-bg-glow"></div>
+                            <div class="hero-header">
+                                <span class="hero-icon">⚡</span>
+                                <span class="hero-badge live">LIVE</span>
+                            </div>
+                            <div class="hero-value" id="current-power">0</div>
+                            <div class="hero-unit">Watts</div>
+                            <div class="hero-label">Current Power Usage</div>
+                            <div class="hero-sparkline" id="power-sparkline">
+                                <svg viewBox="0 0 200 40" preserveAspectRatio="none">
+                                    <path id="sparkline-path" d="M0,20 L200,20" fill="none" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="hero-trend" id="power-trend">
+                                <span class="trend-arrow">→</span>
+                                <span class="trend-text">Stable</span>
+                            </div>
+                        </div>
+
+                        <div class="hero-card energy-card">
+                            <div class="hero-header">
+                                <span class="hero-icon">🔋</span>
+                            </div>
+                            <div class="hero-value" id="today-energy">0.00</div>
+                            <div class="hero-unit">kWh</div>
+                            <div class="hero-label">Today's Consumption</div>
+                            <div class="hero-progress">
+                                <div class="progress-bar" id="energy-progress"></div>
+                            </div>
+                            <div class="hero-meta">Daily target: 8.0 kWh</div>
+                        </div>
+
+                        <div class="hero-card bill-card">
+                            <div class="hero-header">
+                                <span class="hero-icon">💵</span>
+                                <span class="hero-badge forecast">FORECAST</span>
+                            </div>
+                            <div class="hero-value" id="monthly-bill">₹0</div>
+                            <div class="hero-unit">Estimated</div>
+                            <div class="hero-label">Monthly Bill</div>
+                            <div class="hero-comparison">
+                                <span id="bill-change">--</span> vs last month
+                            </div>
+                        </div>
+
+                        <div class="hero-card score-card">
+                            <div class="hero-header">
+                                <span class="hero-icon">🎯</span>
+                            </div>
+                            <div class="score-ring" id="score-ring">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                                    <circle id="score-circle" cx="50" cy="50" r="42" fill="none" stroke="url(#scoreGradient)" stroke-width="8"
+                                            stroke-dasharray="264" stroke-dashoffset="264" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                                    <defs>
+                                        <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#00d4aa"/>
+                                            <stop offset="100%" stop-color="#00a8e8"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="score-number" id="home-score">0</div>
+                            </div>
+                            <div class="hero-label">Home Energy Score</div>
+                            <div class="score-label" id="score-text">--</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats Row -->
+                    <div class="quick-stats">
+                        <div class="stat-chip">
+                            <span class="stat-icon">🔌</span>
+                            <div class="stat-info">
+                                <span class="stat-value" id="active-apps">0</span>
+                                <span class="stat-label">Active Appliances</span>
+                            </div>
+                        </div>
+                        <div class="stat-chip">
+                            <span class="stat-icon">📊</span>
+                            <div class="stat-info">
+                                <span class="stat-value" id="voltage-val">0V</span>
+                                <span class="stat-label">Voltage</span>
+                            </div>
+                        </div>
+                        <div class="stat-chip">
+                            <span class="stat-icon">⚡</span>
+                            <div class="stat-info">
+                                <span class="stat-value" id="current-val">0A</span>
+                                <span class="stat-label">Current</span>
+                            </div>
+                        </div>
+                        <div class="stat-chip">
+                            <span class="stat-icon">🌊</span>
+                            <div class="stat-info">
+                                <span class="stat-value" id="freq-val">0Hz</span>
+                                <span class="stat-label">Frequency</span>
+                            </div>
+                        </div>
+                        <div class="stat-chip">
+                            <span class="stat-icon">🔥</span>
+                            <div class="stat-info">
+                                <span class="stat-value" id="peak-val">0W</span>
+                                <span class="stat-label">Peak Today</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Insights Preview -->
+                    <div class="insights-preview">
+                        <div class="section-header">
+                            <h2>🤖 AI Insights</h2>
+                            <span class="ai-powered">Powered by ML</span>
+                        </div>
+                        <div class="insights-list" id="insights-list">
+                            <!-- Dynamic -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: LIVE MONITOR -->
+                <section id="monitor" class="section">
+                    <div class="monitor-grid">
+                        <div class="monitor-main">
+                            <div class="card monitor-card">
+                                <div class="card-header">
+                                    <h3>Real-Time Power Monitor</h3>
+                                    <div class="card-actions">
+                                        <span class="live-indicator">
+                                            <span class="live-dot"></span> LIVE
+                                        </span>
+                                        <select id="time-range">
+                                            <option value="1m">1 min</option>
+                                            <option value="5m" selected>5 min</option>
+                                            <option value="15m">15 min</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="chart-container" id="realtime-chart">
+                                    <canvas id="powerCanvas"></canvas>
+                                </div>
+                                <div class="chart-legend">
+                                    <span class="legend-item"><span class="legend-dot" style="background:#00d4aa"></span> Power (W)</span>
+                                    <span class="legend-item"><span class="legend-dot" style="background:#ff6b6b"></span> Threshold</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="monitor-side">
+                            <div class="card gauge-card">
+                                <div class="card-header"><h3>Voltage</h3></div>
+                                <div class="gauge" id="voltage-gauge">
+                                    <svg viewBox="0 0 120 120">
+                                        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+                                        <circle id="volt-arc" cx="60" cy="60" r="50" fill="none" stroke="#f0c040" stroke-width="10"
+                                                stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                                        <text x="60" y="55" text-anchor="middle" fill="#fff" font-size="22" font-weight="700" id="volt-text">0</text>
+                                        <text x="60" y="72" text-anchor="middle" fill="#888" font-size="10">Volts</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="card gauge-card">
+                                <div class="card-header"><h3>Current</h3></div>
+                                <div class="gauge" id="current-gauge">
+                                    <svg viewBox="0 0 120 120">
+                                        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+                                        <circle id="amp-arc" cx="60" cy="60" r="50" fill="none" stroke="#ff6b6b" stroke-width="10"
+                                                stroke-dasharray="314" stroke-dashoffset="314" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                                        <text x="60" y="55" text-anchor="middle" fill="#fff" font-size="22" font-weight="700" id="amp-text">0</text>
+                                        <text x="60" y="72" text-anchor="middle" fill="#888" font-size="10">Amps</text>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: APPLIANCES -->
+                <section id="appliances" class="section">
+                    <div class="section-header">
+                        <h2>🔌 Smart Appliance Panel</h2>
+                        <p>Real-time status and consumption per device</p>
+                    </div>
+                    <div class="appliance-grid" id="appliance-grid">
+                        <!-- Dynamic appliance cards -->
+                    </div>
+                </section>
+
+                <!-- SECTION: ANALYTICS -->
+                <section id="analytics" class="section">
+                    <div class="analytics-grid">
+                        <div class="card chart-card wide">
+                            <div class="card-header">
+                                <h3>📊 Hourly Energy Usage</h3>
+                                <div class="chart-tabs">
+                                    <button class="tab-btn active" data-chart="hourly">Hourly</button>
+                                    <button class="tab-btn" data-chart="daily">Daily</button>
+                                    <button class="tab-btn" data-chart="weekly">Weekly</button>
+                                </div>
+                            </div>
+                            <div class="chart-area" id="analytics-chart">
+                                <canvas id="barCanvas"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card chart-card">
+                            <div class="card-header"><h3>🥧 Appliance Share</h3></div>
+                            <div class="pie-chart-container" id="pie-chart">
+                                <canvas id="pieCanvas"></canvas>
+                            </div>
+                            <div class="pie-legend" id="pie-legend"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: AI INSIGHTS -->
+                <section id="ai-insights" class="section">
+                    <div class="ai-header">
+                        <div class="ai-avatar">🤖</div>
+                        <div class="ai-info">
+                            <h2>Voltix AI Assistant</h2>
+                            <p>Analyzing your energy patterns and optimizing recommendations</p>
+                        </div>
+                        <div class="ai-status">
+                            <span class="ai-dot"></span>
+                            <span>Active</span>
+                        </div>
+                    </div>
+
+                    <div class="insights-grid">
+                        <div class="card insight-card priority-high">
+                            <div class="insight-priority">🔴 High Priority</div>
+                            <div class="insight-title" id="insight-1-title">Analyzing...</div>
+                            <div class="insight-desc" id="insight-1-desc">Waiting for data...</div>
+                            <div class="insight-action">
+                                <button class="btn-sm">View Details</button>
+                            </div>
+                        </div>
+
+                        <div class="card insight-card priority-medium">
+                            <div class="insight-priority">🟡 Medium Priority</div>
+                            <div class="insight-title" id="insight-2-title">Analyzing...</div>
+                            <div class="insight-desc" id="insight-2-desc">Waiting for data...</div>
+                        </div>
+
+                        <div class="card insight-card priority-low">
+                            <div class="insight-priority">🟢 Tip</div>
+                            <div class="insight-title" id="insight-3-title">Analyzing...</div>
+                            <div class="insight-desc" id="insight-3-desc">Waiting for data...</div>
+                        </div>
+                    </div>
+
+                    <div class="card savings-card">
+                        <div class="savings-header">
+                            <h3>💡 AI-Generated Savings Plan</h3>
+                            <span class="savings-badge" id="potential-savings">₹0/mo</span>
+                        </div>
+                        <div class="savings-list" id="savings-list">
+                            <!-- Dynamic -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: BILLING -->
+                <section id="billing" class="section">
+                    <div class="billing-grid">
+                        <div class="card bill-card-main">
+                            <div class="card-header">
+                                <h3>💰 Bill Prediction</h3>
+                                <span class="bill-badge">AI FORECAST</span>
+                            </div>
+                            <div class="bill-display">
+                                <div class="bill-amount" id="bill-amount">₹0</div>
+                                <div class="bill-period">Estimated for this month</div>
+                                <div class="bill-trend" id="bill-trend">--</div>
+                            </div>
+                            <div class="bill-breakdown">
+                                <div class="break-item">
+                                    <span class="break-label">Daily Cost</span>
+                                    <span class="break-value" id="daily-cost">₹0</span>
+                                </div>
+                                <div class="break-item">
+                                    <span class="break-label">Projected kWh</span>
+                                    <span class="break-value" id="projected-kwh">0</span>
+                                </div>
+                                <div class="break-item">
+                                    <span class="break-label">Rate/Unit</span>
+                                    <span class="break-value">₹8.50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bill-chart-card">
+                            <div class="card-header"><h3>📈 Cost Trend</h3></div>
+                            <div class="mini-chart" id="cost-chart">
+                                <canvas id="costCanvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/voltix.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+{
+  "timestamp": "2026-06-14T19:15:00",
+  "simulated_time": "08:15:30",
+  "metrics": {
+    "voltage": 229.5,
+    "current": 5.42,
+    "power": 1248.0,
+    "frequency": 50.02,
+    "power_factor": 0.87,
+    "energy_kwh": 0.104,
+    "daily_kwh": 1.248
+  },
+  "appliances": {
+    "AC": {
+      "status": "ON",
+      "current": 8.5,
+      "power": 1955.0,
+      "daily_wh": 652.0,
+      "efficiency": "Good",
+      "health": 95.0,
+      "fault": false,
+      "rating": "B"
+    },
+    "Refrigerator": {
+      "status": "ON",
+      "current": 1.2,
+      "power": 276.0,
+      "daily_wh": 184.0,
+      "efficiency": "Excellent",
+      "health": 92.0,
+      "fault": false,
+      "rating": "A+"
+    },
+    "Washing Machine": {
+      "status": "OFF",
+      "current": 0.0,
+      "power": 5.0,
+      "daily_wh": 45.0,
+      "efficiency": "Standby",
+      "health": 88.0,
+      "fault": false,
+      "rating": "A"
+    },
+    "TV": {
+      "status": "OFF",
+      "current": 0.0,
+      "power": 3.0,
+      "daily_wh": 12.0,
+      "efficiency": "Standby",
+      "health": 98.0,
+      "fault": false,
+      "rating": "A++"
+    },
+    "Lights": {
+      "status": "ON",
+      "current": 0.5,
+      "power": 115.0,
+      "daily_wh": 38.0,
+      "efficiency": "Good",
+      "health": 99.0,
+      "fault": false,
+      "rating": "A++"
+    }
+  },
+  "home_score": 87,
+  "score_label": "Excellent",
+  "insights": [
+    "\ud83d\udd3a Usage is 12% higher than yesterday",
+    "\ud83d\udcca AC uses 78% of current power",
+    "\ud83c\udf21\ufe0f AC at 24\u00b0C instead of 18\u00b0C saves 15% energy"
+  ],
+  "alerts": [],
+  "billing": {
+    "daily_cost": 10.61,
+    "monthly_estimate": 1876.5,
+    "projected_kwh": 220.8,
+    "rate_per_unit": 8.5
+  },
+  "history": {
+    "hourly": [
+      {
+        "hour": "00:00",
+        "power": 180,
+        "energy_wh": 150.0
+      },
+      {
+        "hour": "01:00",
+        "power": 160,
+        "energy_wh": 135.0
+      },
+      {
+        "hour": "02:00",
+        "power": 155,
+        "energy_wh": 130.0
+      },
+      {
+        "hour": "03:00",
+        "power": 150,
+        "energy_wh": 125.0
+      },
+      {
+        "hour": "04:00",
+        "power": 165,
+        "energy_wh": 140.0
+      },
+      {
+        "hour": "05:00",
+        "power": 220,
+        "energy_wh": 185.0
+      },
+      {
+        "hour": "06:00",
+        "power": 450,
+        "energy_wh": 380.0
+      },
+      {
+        "hour": "07:00",
+        "power": 1200,
+        "energy_wh": 980.0
+      },
+      {
+        "hour": "08:00",
+        "power": 1850,
+        "energy_wh": 1520.0
+      },
+      {
+        "hour": "09:00",
+        "power": 2100,
+        "energy_wh": 1750.0
+      },
+      {
+        "hour": "10:00",
+        "power": 1950,
+        "energy_wh": 1620.0
+      },
+      {
+        "hour": "11:00",
+        "power": 1800,
+        "energy_wh": 1480.0
+      },
+      {
+        "hour": "12:00",
+        "power": 1400,
+        "energy_wh": 1150.0
+      },
+      {
+        "hour": "13:00",
+        "power": 1350,
+        "energy_wh": 1100.0
+      },
+      {
+        "hour": "14:00",
+        "power": 1300,
+        "energy_wh": 1050.0
+      },
+      {
+        "hour": "15:00",
+        "power": 1450,
+        "energy_wh": 1200.0
+      },
+      {
+        "hour": "16:00",
+        "power": 1600,
+        "energy_wh": 1320.0
+      },
+      {
+        "hour": "17:00",
+        "power": 1850,
+        "energy_wh": 1520.0
+      },
+      {
+        "hour": "18:00",
+        "power": 2400,
+        "energy_wh": 1980.0
+      },
+      {
+        "hour": "19:00",
+        "power": 2600,
+        "energy_wh": 2150.0
+      },
+      {
+        "hour": "20:00",
+        "power": 2500,
+        "energy_wh": 2050.0
+      },
+      {
+        "hour": "21:00",
+        "power": 2300,
+        "energy_wh": 1880.0
+      },
+      {
+        "hour": "22:00",
+        "power": 1800,
+        "energy_wh": 1480.0
+      },
+      {
+        "hour": "23:00",
+        "power": 1200,
+        "energy_wh": 980.0
+      }
+    ],
+    "daily": [
+      {
+        "day": "Mon",
+        "energy_kwh": 4.8,
+        "cost": 40.8
+      },
+      {
+        "day": "Tue",
+        "energy_kwh": 5.2,
+        "cost": 44.2
+      },
+      {
+        "day": "Wed",
+        "energy_kwh": 4.5,
+        "cost": 38.25
+      },
+      {
+        "day": "Thu",
+        "energy_kwh": 6.1,
+        "cost": 51.85
+      },
+      {
+        "day": "Fri",
+        "energy_kwh": 5.8,
+        "cost": 49.3
+      },
+      {
+        "day": "Sat",
+        "energy_kwh": 7.2,
+        "cost": 61.2
+      },
+      {
+        "day": "Sun",
+        "energy_kwh": 6.5,
+        "cost": 55.25
+      }
+    ]
+  },
+  "system": {
+    "peak_power": 3200,
+    "reading_count": 42,
+    "uptime_sec": 126
+  }
+}

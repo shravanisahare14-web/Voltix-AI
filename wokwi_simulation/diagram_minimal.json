@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "Voltix AI",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-acs712", "id": "acs1", "top": -80, "left": 180, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 100, "left": 180, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 140, "left": 180, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 100, "left": -100, "attrs": {} }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["esp:GND.1", "acs1:GND", "black", []],
+    ["esp:3V3", "acs1:VCC", "red", []],
+    ["esp:34", "acs1:OUT", "green", []],
+    ["esp:27", "led1:A", "red", []],
+    ["led1:C", "r1:1", "black", []],
+    ["r1:2", "esp:GND.2", "black", []],
+    ["esp:26", "bz1:VCC", "purple", []],
+    ["bz1:GND", "esp:GND.3", "black", []]
+  ],
+  "dependencies": {}
+}

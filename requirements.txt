@@ -1,0 +1,7 @@
+# Voltix AI Dependencies
+# Core: Python 3.8+ (no external packages needed for simulation)
+# Dashboard: Any static file server (Python http.server, Node serve, VS Code Live Server)
+
+# Optional: For enhanced data processing
+# numpy>=1.21.0
+# pandas>=1.3.0
