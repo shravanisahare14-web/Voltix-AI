@@ -192,43 +192,6 @@ voltix-ai/
 | **Styling** | CSS Variables, Flexbox, Grid |
 | **Data Transfer** | JSON File Polling (no server needed) |
 
----
-
-## 📸 Screenshots Checklist
-
-For GitHub portfolio, capture these:
-
-- [ ] **Project folder structure** in VS Code
-- [ ] **Wokwi circuit diagram** with components wired
-- [ ] **Dashboard Overview** — Hero cards with live data
-- [ ] **Live Monitor** — Real-time chart updating
-- [ ] **Appliance Panel** — All 5 devices with status
-- [ ] **AI Insights** — Smart recommendations displayed
-- [ ] **Analytics Charts** — Bar chart + Pie chart
-- [ ] **Bill Prediction** — Monthly estimate screen
-- [ ] **Mobile View** — Responsive sidebar collapsed
-- [ ] **Toast Alert** — High power usage notification
-- [ ] **JSON Data** — `data/energy_data.json` content
-- [ ] **GitHub Repository** — Clean README preview
-
----
-
-## 🎓 Interview Preparation
-
-### Q1: "Explain your project."
-> "Voltix AI is an IoT-based smart home energy monitoring system. I simulated an ESP32 with current sensors on Wokwi, built a Python engine that generates realistic appliance data, and created a premium HTML dashboard with real-time Canvas charts and AI-powered insights. The system detects appliance faults, predicts monthly bills, and recommends energy savings — all without relying on MQTT or WebSockets, using pure JSON file polling."
-
-### Q2: "Why no MQTT/WebSockets?"
-> "For a student project/demo, MQTT adds infrastructure complexity (broker setup, credentials, network issues). JSON polling is simpler, more reliable for demos, and works offline. In production, I'd use MQTT over TLS with HiveMQ or AWS IoT Core."
-
-### Q3: "How does the AI work?"
-> "The 'AI' is a rule-based insights engine with statistical analysis. It compares current usage against rolling averages, detects anomalies using standard deviation, identifies peak hours, and calculates savings based on appliance efficiency ratings. It's lightweight but demonstrates AI concepts."
-
-### Q4: "How would you scale this?"
-> "1) Replace file polling with MQTT + WebSockets for real-time. 2) Add a backend (Node.js/Go) with TimescaleDB for time-series data. 3) Use TensorFlow.js for real ML anomaly detection. 4) Deploy on AWS IoT Core + React dashboard."
-
-### Q5: "What sensors did you use?"
-> "ACS712 Hall-effect current sensor for non-invasive current measurement, and a voltage divider for voltage sensing. The ESP32 reads analog values, calculates power using P=VI×power factor, and accumulates energy over time."
 
 ---
 
